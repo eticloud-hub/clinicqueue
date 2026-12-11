@@ -60,11 +60,15 @@ export interface DoctorSlot {
   isAvailable: boolean;
 }
 
+export type TriageUrgency = 'ROUTINE' | 'PRIORITY' | 'URGENT';
+
 export interface AiSummary {
   status: SummaryStatus;
   chiefComplaint: string | null;
+  urgency?: TriageUrgency;
   keySymptoms: string[];
   suggestedPrep: string | null;
+  doctorPrep?: string | null;
   modelName?: string;
 }
 

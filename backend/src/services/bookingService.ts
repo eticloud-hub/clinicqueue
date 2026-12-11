@@ -1,7 +1,7 @@
 import { Pool } from 'pg';
 import { env } from '../config/env.js';
 import { v4 as uuidv4 } from 'uuid';
-import { QueueSseEvent, QueueSsePayload, AppointmentStatus, SummaryStatus } from '../types/contract.js';
+import { QueueSseEvent, QueueSsePayload, AppointmentStatus, SummaryStatus, TriageUrgency } from '../types/contract.js';
 import { serializeDoctor, serializeDoctorSlot } from '../utils/serializers.js';
 import { publishEvent } from './eventBus.js';
 import { pool } from '../config/db.js';
@@ -202,6 +202,56 @@ export async function createAppointment(input: {
   };
 }
 
+function parseAiSummaryFromRow(row: {
+  ai_summary_status?: string | null;
+  chief_complaint?: string | null;
+  key_symptoms_json?: unknown;
+  suggested_prep?: string | null;
+  model_name?: string | null;
+}) {
+  if (!row.ai_summary_status) return undefined;
+
+  let urgency: TriageUrgency = 'ROUTINE';
+  let chiefComplaint = row.chief_complaint ?? null;
+  if (chiefComplaint) {
+    const match = /^\[(ROUTINE|PRIORITY|URGENT)\]\s*(.+)$/i.exec(chiefComplaint);
+    if (match && match[1] && match[2]) {
+      urgency = match[1].toUpperCase() as TriageUrgency;
+      chiefComplaint = match[2].trim();
+    }
+  }
+
+  let keySymptoms: string[] = [];
+  if (Array.isArray(row.key_symptoms_json)) {
+    keySymptoms = row.key_symptoms_json.filter(
+      (item): item is string => typeof item === 'string' && item.trim().length > 0,
+    );
+  } else if (typeof row.key_symptoms_json === 'string' && row.key_symptoms_json.trim().length > 0) {
+    try {
+      const parsed = JSON.parse(row.key_symptoms_json);
+      if (Array.isArray(parsed)) {
+        keySymptoms = parsed.filter((item): item is string => typeof item === 'string');
+      } else {
+        keySymptoms = row.key_symptoms_json.split(',').map((s) => s.trim()).filter(Boolean);
+      }
+    } catch {
+      keySymptoms = row.key_symptoms_json.split(',').map((s) => s.trim()).filter(Boolean);
+    }
+  }
+
+  const prep = row.suggested_prep ?? null;
+
+  return {
+    status: row.ai_summary_status as SummaryStatus,
+    chiefComplaint,
+    urgency,
+    keySymptoms,
+    suggestedPrep: prep,
+    doctorPrep: prep,
+    modelName: row.model_name ?? undefined,
+  };
+}
+
 /**
  * Get appointment by booking token.
  */
@@ -209,9 +259,11 @@ export async function getAppointmentByToken(bookingToken: string) {
   const result = await pool.query(
     `SELECT a.id, a.doctor_id, a.slot_id, a.patient_name, a.patient_phone, a.reason_text, a.status,
              a.scheduled_start_time, a.expected_start_time, a.cumulative_delay_min, a.sms_opt_in, a.booking_token,
-             d.full_name as doctorName, d.specialty
+             d.full_name as doctorName, d.specialty,
+             ai.status as ai_summary_status, ai.chief_complaint, ai.key_symptoms_json, ai.suggested_prep, ai.model_name
      FROM appointments a
      JOIN doctors d ON a.doctor_id = d.id
+     LEFT JOIN ai_summaries ai ON a.id = ai.appointment_id
      WHERE a.booking_token = $1`,
     [bookingToken]
   );
@@ -234,6 +286,7 @@ export async function getAppointmentByToken(bookingToken: string) {
     cumulativeDelayMin: row.cumulative_delay_min,
     smsOptIn: row.sms_opt_in,
     bookingToken: row.booking_token,
+    aiSummary: parseAiSummaryFromRow(row),
   };
 
   // Calculate queue position: count of active appointments for that doctor on that clinic date
@@ -371,15 +424,7 @@ export async function getQueue(doctorId?: string, date?: string) {
     cumulativeDelayMin: row.cumulative_delay_min,
     smsOptIn: row.sms_opt_in,
     bookingToken: row.booking_token,
-    aiSummary: row.ai_summary_status
-      ? {
-          status: row.ai_summary_status as SummaryStatus,
-          chiefComplaint: row.chief_complaint,
-          keySymptoms: Array.isArray(row.key_symptoms_json) ? row.key_symptoms_json : [],
-          suggestedPrep: row.suggested_prep,
-          modelName: row.model_name ?? undefined,
-        }
-      : undefined,
+    aiSummary: parseAiSummaryFromRow(row),
   }));
 }
 

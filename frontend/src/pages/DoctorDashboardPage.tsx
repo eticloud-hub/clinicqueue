@@ -14,7 +14,7 @@ import { AiSummaryPanel } from '../components/doctor/AiSummaryPanel';
 import { DelayControlBar } from '../components/doctor/DelayControlBar';
 import { useAuth } from '../hooks/useAuth';
 import { useQueueStream } from '../hooks/useQueueStream';
-import type { AppointmentStatus } from '../types/contract';
+import type { AppointmentStatus } from '../types';
 import { formatShortDate, formatTime12h } from '../utils/time';
 
 const STATUS_BADGE_MAP: Record<AppointmentStatus, string> = {
@@ -71,6 +71,13 @@ export function DoctorDashboardPage() {
   } = useQuery({
     queryKey: ['queue', activeDoctorId, selectedDate],
     queryFn: () => apiClient.getQueue(activeDoctorId, selectedDate),
+    refetchInterval: (query) => {
+      const items = query.state.data ?? [];
+      const hasPendingSummary = items.some(
+        (apt) => !apt.aiSummary || apt.aiSummary.status === 'PENDING',
+      );
+      return hasPendingSummary ? 2000 : false;
+    },
   });
 
   const statusMutation = useMutation({
@@ -387,7 +394,10 @@ export function DoctorDashboardPage() {
                   </div>
 
                   {/* Embedded AI Pre-Visit Summary Panel */}
-                  <AiSummaryPanel appointment={appointment} />
+                  <AiSummaryPanel
+                    appointment={appointment}
+                    showOriginalAlways
+                  />
                 </article>
               );
             })}

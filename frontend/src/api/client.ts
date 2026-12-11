@@ -202,16 +202,25 @@ function buildSseEvent(
 
 function buildSimulatedAiSummary(reasonText: string): AiSummary {
   const cleanedReason = reasonText.trim();
+  const lower = cleanedReason.toLowerCase();
   const clauses = cleanedReason
     .split(/[.;,]+/)
     .map((part) => part.trim())
     .filter((part) => part.length > 0);
+
+  const urgency = /\bchest\b|\bbreath|\bpalpitation|\bfaint|\bsevere\b/i.test(lower)
+    ? 'URGENT'
+    : /\bfever\b|\bdizz|\bpain\b|\bswell/i.test(lower)
+      ? 'PRIORITY'
+      : 'ROUTINE';
 
   const primarySymptom = clauses[0] ?? 'Outpatient consultation requested';
   const secondarySymptom =
     clauses[1] ?? 'Patient self-reported visit reason via intake form';
   const tertiarySymptom =
     clauses[2] ?? 'No emergency red flags flagged during online intake';
+  const prep =
+    'Verify baseline vitals, review prior medications, and focus exam on chief complaint.';
 
   return {
     status: 'READY',
@@ -219,10 +228,11 @@ function buildSimulatedAiSummary(reasonText: string): AiSummary {
       cleanedReason.length > 90
         ? `${cleanedReason.slice(0, 87)}...`
         : cleanedReason,
+    urgency,
     keySymptoms: [primarySymptom, secondarySymptom, tertiarySymptom],
-    suggestedPrep:
-      'Verify baseline vitals, review prior medications, and focus exam on chief complaint.',
-    modelName: 'gemini-2.5-flash',
+    suggestedPrep: prep,
+    doctorPrep: prep,
+    modelName: 'gemini-3.8-flash',
   };
 }
 

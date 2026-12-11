@@ -327,6 +327,15 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     cumulativeDelayMin: 0,
     smsOptIn: true,
     bookingToken: 'CQ-20261208-001',
+    aiSummary: {
+      status: 'READY',
+      chiefComplaint: 'Quarterly hypertension follow-up and medication review',
+      urgency: 'ROUTINE',
+      keySymptoms: ['Routine blood pressure check', 'No acute cardiac distress'],
+      suggestedPrep: 'Review home BP log and confirm antihypertensive adherence.',
+      doctorPrep: 'Review home BP log and confirm antihypertensive adherence.',
+      modelName: 'gemini-3.8-flash',
+    },
   },
   {
     id: 'apt_02',
@@ -341,6 +350,15 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     cumulativeDelayMin: 0,
     smsOptIn: true,
     bookingToken: 'CQ-20261208-002',
+    aiSummary: {
+      status: 'READY',
+      chiefComplaint: 'Lipid panel follow-up and statin tolerance assessment',
+      urgency: 'ROUTINE',
+      keySymptoms: ['Lab review visit', 'Statin therapy follow-up'],
+      suggestedPrep: 'Open latest lipid profile and hepatic panel before visit.',
+      doctorPrep: 'Open latest lipid profile and hepatic panel before visit.',
+      modelName: 'gemini-3.8-flash',
+    },
   },
   {
     id: 'apt_03',
@@ -359,6 +377,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     aiSummary: {
       status: 'READY',
       chiefComplaint: 'Recurrent evening palpitations for 5 days',
+      urgency: 'PRIORITY',
       keySymptoms: [
         'Irregular rapid heartbeat episodes lasting 5-10 minutes',
         'Mild lightheadedness during episodes',
@@ -366,7 +385,9 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
       ],
       suggestedPrep:
         'Obtain 12-lead resting ECG, check orthostatic vitals, and review caffeine/medication history.',
-      modelName: 'gemini-2.5-flash',
+      doctorPrep:
+        'Obtain 12-lead resting ECG, check orthostatic vitals, and review caffeine/medication history.',
+      modelName: 'gemini-3.8-flash',
     },
   },
   {
@@ -386,6 +407,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     aiSummary: {
       status: 'READY',
       chiefComplaint: 'Exertional chest tightness and dyspnea for 2 weeks',
+      urgency: 'URGENT',
       keySymptoms: [
         'Chest tightness triggered by climbing stairs',
         'Mild exertional shortness of breath on brisk walking',
@@ -393,7 +415,9 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
       ],
       suggestedPrep:
         'Review baseline ECG, verify blood pressure and SpO2, and assess candidacy for stress echocardiography.',
-      modelName: 'gemini-2.5-flash',
+      doctorPrep:
+        'Review baseline ECG, verify blood pressure and SpO2, and assess candidacy for stress echocardiography.',
+      modelName: 'gemini-3.8-flash',
     },
   },
   {
@@ -409,6 +433,15 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     cumulativeDelayMin: 0,
     smsOptIn: true,
     bookingToken: 'CQ-20261208-005',
+    aiSummary: {
+      status: 'READY',
+      chiefComplaint: 'Dependent bilateral lower-extremity edema',
+      urgency: 'PRIORITY',
+      keySymptoms: ['Bilateral ankle swelling', 'Worse at end of workday'],
+      suggestedPrep: 'Check pedal edema grade, JVP, and recent renal/cardiac labs.',
+      doctorPrep: 'Check pedal edema grade, JVP, and recent renal/cardiac labs.',
+      modelName: 'gemini-3.8-flash',
+    },
   },
   {
     id: 'apt_06',
@@ -423,6 +456,15 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     cumulativeDelayMin: 0,
     smsOptIn: true,
     bookingToken: 'CQ-20261208-006',
+    aiSummary: {
+      status: 'READY',
+      chiefComplaint: 'Elevated morning home blood pressure readings',
+      urgency: 'PRIORITY',
+      keySymptoms: ['Home BP 148/94 mmHg', 'Morning blood pressure elevation'],
+      suggestedPrep: 'Repeat bilateral seated BP and review sodium/medication timing.',
+      doctorPrep: 'Repeat bilateral seated BP and review sodium/medication timing.',
+      modelName: 'gemini-3.8-flash',
+    },
   },
   {
     id: 'apt_07',
@@ -437,6 +479,15 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     cumulativeDelayMin: 0,
     smsOptIn: true,
     bookingToken: 'CQ-20261208-007',
+    aiSummary: {
+      status: 'READY',
+      chiefComplaint: 'Pre-operative cardiovascular risk evaluation',
+      urgency: 'ROUTINE',
+      keySymptoms: ['Elective knee surgery clearance', 'Functional capacity review'],
+      suggestedPrep: 'Review baseline ECG, surgical checklist, and exercise tolerance.',
+      doctorPrep: 'Review baseline ECG, surgical checklist, and exercise tolerance.',
+      modelName: 'gemini-3.8-flash',
+    },
   },
   {
     id: 'apt_08',
@@ -451,6 +502,15 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     cumulativeDelayMin: 0,
     smsOptIn: true,
     bookingToken: 'CQ-20261208-008',
+    aiSummary: {
+      status: 'READY',
+      chiefComplaint: 'Annual echocardiogram review and prescription renewal',
+      urgency: 'ROUTINE',
+      keySymptoms: ['Echocardiogram follow-up', 'Maintenance medication renewal'],
+      suggestedPrep: 'Compare current echo LVEF/valvular findings with prior baseline.',
+      doctorPrep: 'Compare current echo LVEF/valvular findings with prior baseline.',
+      modelName: 'gemini-3.8-flash',
+    },
   },
 ];
 

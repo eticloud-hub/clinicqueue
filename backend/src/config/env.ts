@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 const envFile =
   process.env.NODE_ENV === 'test' &&
-  fs.existsSync(path.resolve(process.cwd(), '.env.test'))
+    fs.existsSync(path.resolve(process.cwd(), '.env.test'))
     ? '.env.test'
     : '.env';
 
@@ -26,6 +26,7 @@ const envSchema = z.object({
   FRONTEND_URL: z.string().url().default('http://localhost:5173'),
   LLM_BASE_URL: z.string().url().default('http://localhost:8000'),
   LLM_API_KEY: z.string().optional(),
+  GEMINI_API_KEY: z.string().optional(),
 });
 
 export const env = envSchema.parse(process.env);

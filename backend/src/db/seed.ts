@@ -378,12 +378,18 @@ async function resetAndSeedDatabase(): Promise<void> {
       [nowTs],
     );
 
-    // Insert AI summaries for patients 3 and 4
+    // Insert READY AI summaries for all 8 pre-seeded appointments
     await client.query(`
       INSERT INTO ai_summaries (id, appointment_id, status, chief_complaint, key_symptoms_json, suggested_prep, model_name, created_at)
       VALUES
-        (gen_random_uuid(), 'apt_03', 'READY', 'Tooth pain', '["sharp pain", "sensitivity"]', 'Use desensitizing toothpaste', 'claude-3-5-sonnet', now()),
-        (gen_random_uuid(), 'apt_04', 'READY', 'Cleaning', '[]', 'Standard cleaning procedure', 'claude-3-5-sonnet', now())
+        (gen_random_uuid(), 'apt_01', 'READY', '[ROUTINE] Annual routine preventive health checkup', '["Routine wellness screening", "No acute symptoms reported"]', 'Review baseline vitals, immunization history, and preventive lab panels.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_02', 'READY', '[ROUTINE] Outpatient clinical follow-up evaluation', '["Medication adherence check", "Progress review since last visit"]', 'Compare current vitals with prior visit note and confirm prescription refills.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_03', 'READY', '[PRIORITY] Acute dental pain and thermal sensitivity', '["Localized tooth pain", "Thermal sensitivity", "Discomfort on chewing"]', 'Perform focused oral exam, check percussion tenderness, and plan pain relief.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_04', 'READY', '[ROUTINE] Scheduled dental prophylaxis and oral checkup', '["Routine dental cleaning", "No acute oral pain reported"]', 'Verify oral hygiene baseline and check for gingival inflammation.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_05', 'READY', '[ROUTINE] Comprehensive annual physical examination', '["Preventive physical exam", "Annual wellness screening"]', 'Record height, weight, blood pressure, and review annual screening labs.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_06', 'READY', '[PRIORITY] Symptomatic third molar evaluation', '["Posterior jaw discomfort", "Possible impacted wisdom tooth", "Mild gum tenderness"]', 'Inspect posterior molars for impaction or swelling and review dental X-rays.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_07', 'READY', '[PRIORITY] Periodontal inflammation evaluation', '["Gingival swelling", "Bleeding while brushing", "Gum sensitivity"]', 'Perform periodontal pocket assessment and review daily oral hygiene care.', 'gemini-3.8-flash', now()),
+        (gen_random_uuid(), 'apt_08', 'READY', '[URGENT] Suspected pulpitis requiring endodontic review', '["Deep throbbing toothache", "Severe temperature sensitivity", "Nighttime pain"]', 'Assess periapical tenderness, check recent radiograph, and prepare endodontic care.', 'gemini-3.8-flash', now())
     `);
 
     // Insert 1 initial notification log
