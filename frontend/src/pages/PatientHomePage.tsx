@@ -130,7 +130,7 @@ export function PatientHomePage() {
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search doctor or specialty..."
             aria-label="Search doctors by name or specialty"
-            className="w-full min-h-[44px] rounded-full bg-white pl-11 pr-4 py-2.5 text-sm text-ink placeholder:text-muted shadow-card border border-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full min-h-[44px] rounded-full bg-white pl-11 pr-4 py-2.5 text-base text-ink placeholder:text-muted shadow-card border border-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
         </label>
       </section>
@@ -141,7 +141,7 @@ export function PatientHomePage() {
           Services
         </h2>
 
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+        <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-1">
           {specialtyTiles.map((tile) => {
             const Icon = tile.icon;
             const isSelected = selectedSpecialty === tile.id;
@@ -151,7 +151,7 @@ export function PatientHomePage() {
                 type="button"
                 onClick={() => setSelectedSpecialty(tile.id)}
                 aria-pressed={isSelected}
-                className={`min-h-[80px] min-w-[96px] shrink-0 flex flex-col items-center justify-center gap-2 rounded-2xl bg-primary px-3 py-3 text-white transition-all cursor-pointer ${
+                className={`min-h-[80px] min-w-[96px] shrink-0 snap-start flex flex-col items-center justify-center gap-2 rounded-2xl bg-primary px-3 py-3 text-white transition-all cursor-pointer ${
                   isSelected
                     ? 'shadow-banner ring-2 ring-primary ring-offset-2 ring-offset-surface'
                     : 'opacity-90 hover:opacity-100 hover:bg-primary-hover'

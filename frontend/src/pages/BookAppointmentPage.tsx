@@ -234,7 +234,7 @@ export function BookAppointmentPage() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-1">
           {CLINIC_DATES.map((dateStr) => {
             const { dayName, dayNumber } = formatShortDate(dateStr);
             const isSelected = selectedDate === dateStr;
@@ -244,7 +244,7 @@ export function BookAppointmentPage() {
                 type="button"
                 onClick={() => handleSelectDate(dateStr)}
                 aria-pressed={isSelected}
-                className={`min-h-[64px] min-w-[58px] shrink-0 rounded-2xl px-2 py-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                className={`min-h-[64px] min-w-[58px] shrink-0 snap-start rounded-2xl px-2 py-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-calendar-active text-white font-bold shadow-card'
                     : 'bg-white text-ink border border-slate-100 shadow-card hover:border-slate-200'
@@ -394,7 +394,7 @@ export function BookAppointmentPage() {
             value={patientName}
             onChange={(event) => setPatientName(event.target.value)}
             placeholder="e.g. Ananya Rao"
-            className="w-full min-h-[44px] rounded-2xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full min-h-[44px] rounded-2xl bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
         </div>
 
@@ -414,7 +414,7 @@ export function BookAppointmentPage() {
             onBlur={() => setPhoneTouched(true)}
             placeholder="+919876543210"
             aria-invalid={showPhoneError}
-            className={`w-full min-h-[44px] rounded-2xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted border focus:outline-none focus:ring-2 ${
+            className={`w-full min-h-[44px] rounded-2xl bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted border focus:outline-none focus:ring-2 ${
               showPhoneError
                 ? 'border-rose-400 focus:ring-rose-200'
                 : 'border-slate-200 focus:ring-primary/30'
@@ -447,7 +447,7 @@ export function BookAppointmentPage() {
             value={reasonText}
             onChange={(event) => setReasonText(event.target.value)}
             placeholder="Describe your symptoms or reason for visiting..."
-            className="w-full rounded-2xl bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+            className="w-full rounded-2xl bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
           />
         </div>
 

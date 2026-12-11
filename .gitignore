@@ -22,3 +22,4 @@ pnpm-debug.log*
 .claude/
 .DS_Store
 Thumbs.db
+.neon

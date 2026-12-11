@@ -174,7 +174,7 @@ export function WalkInBookingModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="walkin-modal-title"
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-5 sm:p-6 shadow-2xl space-y-4"
+        className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-2xl space-y-4 safe-bottom"
       >
         <div className="flex items-center justify-between gap-3">
           <div>

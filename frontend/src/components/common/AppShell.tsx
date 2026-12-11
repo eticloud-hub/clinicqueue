@@ -56,7 +56,8 @@ export function AppShell({ children }: { children?: ReactNode }) {
   const params = useParams<{ bookingToken?: string; doctorId?: string }>();
   const { role, user, isSwitching, switchRole } = useAuth();
 
-  const isDoctorRoute = pathname.startsWith('/doctor') && !pathname.startsWith('/doctors/');
+  const isDoctorRoute =
+    pathname.startsWith('/doctor') && !pathname.startsWith('/doctors/');
   const isStaffRoute = pathname.startsWith('/staff');
   const isDashboardRoute = isDoctorRoute || isStaffRoute;
 
@@ -113,128 +114,138 @@ export function AppShell({ children }: { children?: ReactNode }) {
     pathname.startsWith('/track/') || pathname.startsWith('/book/');
 
   return (
-    <div className="min-h-screen bg-surface text-ink flex flex-col">
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
-        <div
-          className={`${isDashboardRoute ? 'max-w-5xl' : 'max-w-md'} mx-auto w-full px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2`}
-        >
-          <div className="flex items-center gap-2 min-w-0">
-            <Link
-              to="/"
-              className="flex items-center gap-2 min-h-[44px] pr-1 focus:outline-none"
-            >
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-soft-blue text-primary">
-                <Activity className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="font-semibold tracking-tight text-ink text-sm sm:text-base truncate">
-                ClinicQueue
-              </span>
-            </Link>
+    <div className="min-h-[100dvh] w-full bg-slate-200/60">
+      <div className="w-full max-w-md mx-auto min-h-[100dvh] bg-slate-50 shadow-xl flex flex-col relative">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 safe-top">
+          <div className="w-full px-3.5 pb-2.5 space-y-2">
+            {/* Brand + Live status row */}
+            <div className="flex items-center justify-between gap-2">
+              <Link
+                to="/"
+                className="flex items-center gap-2 min-h-[44px] pr-1 focus:outline-none min-w-0"
+              >
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-soft-blue text-primary">
+                  <Activity className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="font-bold tracking-tight text-ink text-base truncate">
+                  ClinicQueue
+                </span>
+              </Link>
 
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2 py-0.5 text-[11px] font-medium text-muted border border-slate-200/80 shrink-0"
-              title={`Stream status: ${streamStatus}`}
-            >
               <span
-                className={`h-2 w-2 rounded-full ${
-                  streamStatus === 'connected'
-                    ? 'bg-emerald-500'
-                    : 'bg-amber-alert animate-pulse'
-                }`}
-                aria-hidden="true"
-              />
-              <span>{streamStatus === 'connected' ? 'Live' : 'Syncing'}</span>
-            </span>
-          </div>
+                className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-muted border border-slate-200/80 shrink-0"
+                title={`Stream status: ${streamStatus}`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    streamStatus === 'connected'
+                      ? 'bg-emerald-500'
+                      : 'bg-amber-alert animate-pulse'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{streamStatus === 'connected' ? 'Live' : 'Syncing'}</span>
+              </span>
+            </div>
 
-          <div
-            role="group"
-            aria-label="Demo Role Switcher"
-            className="inline-flex items-center rounded-xl bg-surface p-1 border border-slate-200/80 shrink-0"
+            {/* Thumb-reachable 44px Persona Switcher */}
+            <div
+              role="group"
+              aria-label="Demo Role Switcher"
+              className="grid grid-cols-3 gap-1 rounded-2xl bg-surface p-1 border border-slate-200/80"
+            >
+              {ROLE_OPTIONS.map((option) => {
+                const isActive = role === option.role;
+                return (
+                  <button
+                    key={option.role}
+                    type="button"
+                    disabled={isSwitching}
+                    onClick={() =>
+                      void handleRoleSwitch(option.role, option.homePath)
+                    }
+                    aria-pressed={isActive}
+                    className={`min-h-[44px] rounded-xl px-2 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
+                      isActive
+                        ? 'bg-primary text-white shadow-xs'
+                        : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </header>
+
+        <main
+          className={`flex-1 w-full px-4 pt-4 ${
+            isDashboardRoute ? 'pb-8 safe-bottom' : 'pb-24'
+          }`}
+        >
+          {children ?? <Outlet />}
+        </main>
+
+        {!isDashboardRoute && (
+          <nav
+            aria-label="Primary Navigation"
+            className="fixed bottom-0 inset-x-0 z-30 pointer-events-none"
           >
-            {ROLE_OPTIONS.map((option) => {
-              const isActive = role === option.role;
-              return (
-                <button
-                  key={option.role}
-                  type="button"
-                  disabled={isSwitching}
-                  onClick={() => void handleRoleSwitch(option.role, option.homePath)}
-                  aria-pressed={isActive}
-                  className={`min-h-[44px] sm:min-h-[38px] px-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer disabled:opacity-60 ${
-                    isActive
-                      ? 'bg-primary text-white shadow-xs'
+            <div className="w-full max-w-md mx-auto bg-white/95 backdrop-blur border-t border-slate-200/80 px-2 pt-1.5 safe-bottom pointer-events-auto shadow-lg">
+              <div className="grid grid-cols-4 gap-1">
+                <Link
+                  to="/"
+                  className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium transition-colors ${
+                    isHomeActive
+                      ? 'text-primary'
                       : 'text-muted hover:text-ink'
                   }`}
                 >
-                  {option.label}
+                  <Home className="h-4 w-4" aria-hidden="true" />
+                  <span>Home</span>
+                </Link>
+
+                <Link
+                  to={myBookingPath}
+                  className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium transition-colors ${
+                    isBookingActive
+                      ? 'text-primary'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>My Booking</span>
+                </Link>
+
+                <button
+                  type="button"
+                  disabled={isSwitching}
+                  onClick={() =>
+                    void handleBottomDashboardNav('DOCTOR', '/doctor')
+                  }
+                  className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium text-muted hover:text-ink transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <Stethoscope className="h-4 w-4" aria-hidden="true" />
+                  <span>Doctor View</span>
                 </button>
-              );
-            })}
-          </div>
-        </div>
-      </header>
 
-      <main
-        className={`flex-1 w-full mx-auto px-4 pt-4 ${
-          isDashboardRoute ? 'max-w-5xl pb-8 sm:px-6' : 'max-w-md pb-24'
-        }`}
-      >
-        {children ?? <Outlet />}
-      </main>
-
-      {!isDashboardRoute && (
-        <nav
-          aria-label="Primary Navigation"
-          className="fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur border-t border-slate-200/80"
-        >
-          <div className="max-w-md mx-auto grid grid-cols-4 px-2 py-1.5">
-            <Link
-              to="/"
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium transition-colors ${
-                isHomeActive
-                  ? 'text-primary'
-                  : 'text-muted hover:text-ink'
-              }`}
-            >
-              <Home className="h-4 w-4" aria-hidden="true" />
-              <span>Home</span>
-            </Link>
-
-            <Link
-              to={myBookingPath}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium transition-colors ${
-                isBookingActive
-                  ? 'text-primary'
-                  : 'text-muted hover:text-ink'
-              }`}
-            >
-              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-              <span>My Booking</span>
-            </Link>
-
-            <button
-              type="button"
-              disabled={isSwitching}
-              onClick={() => void handleBottomDashboardNav('DOCTOR', '/doctor')}
-              className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium text-muted hover:text-ink transition-colors cursor-pointer disabled:opacity-60"
-            >
-              <Stethoscope className="h-4 w-4" aria-hidden="true" />
-              <span>Doctor View</span>
-            </button>
-
-            <button
-              type="button"
-              disabled={isSwitching}
-              onClick={() => void handleBottomDashboardNav('STAFF', '/staff')}
-              className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium text-muted hover:text-ink transition-colors cursor-pointer disabled:opacity-60"
-            >
-              <ClipboardList className="h-4 w-4" aria-hidden="true" />
-              <span>Staff View</span>
-            </button>
-          </div>
-        </nav>
-      )}
+                <button
+                  type="button"
+                  disabled={isSwitching}
+                  onClick={() =>
+                    void handleBottomDashboardNav('STAFF', '/staff')
+                  }
+                  className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-medium text-muted hover:text-ink transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                  <span>Staff View</span>
+                </button>
+              </div>
+            </div>
+          </nav>
+        )}
+      </div>
     </div>
   );
 }

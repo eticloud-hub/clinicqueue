@@ -167,11 +167,11 @@ export function StaffDashboardPage() {
   return (
     <div className="space-y-5">
       {/* Top control bar */}
-      <header className="rounded-3xl bg-white p-4 sm:p-5 shadow-card border border-slate-100/80 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <header className="rounded-3xl bg-white p-4 shadow-card border border-slate-100/80 space-y-3.5">
+        <div className="flex flex-col gap-3">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-bold text-ink">
+              <h1 className="text-lg font-bold text-ink">
                 Staff Operations Console
               </h1>
               <span
@@ -197,12 +197,12 @@ export function StaffDashboardPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="space-y-2">
             <select
               aria-label="Select clinic date"
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="min-h-[44px] rounded-xl bg-surface px-3 text-xs font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl bg-surface px-3 text-base font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
             >
               {CLINIC_DATES.map((dateStr) => {
                 const { dayName, dayNumber } = formatShortDate(dateStr);
@@ -214,56 +214,56 @@ export function StaffDashboardPage() {
               })}
             </select>
 
-            <button
-              type="button"
-              onClick={() => setIsWalkInOpen(true)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-primary hover:bg-primary-hover px-4 text-xs font-semibold text-white transition-colors cursor-pointer"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>+ Walk-In</span>
-            </button>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => setIsWalkInOpen(true)}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-primary hover:bg-primary-hover px-2 text-xs font-semibold text-white transition-colors cursor-pointer"
+              >
+                <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Walk-In</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setIsNotificationsOpen(true)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-soft-blue hover:bg-indigo-100 px-4 text-xs font-semibold text-primary transition-colors cursor-pointer"
-            >
-              <Bell className="h-4 w-4" aria-hidden="true" />
-              <span>Notifications</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setIsNotificationsOpen(true)}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-soft-blue hover:bg-indigo-100 px-2 text-xs font-semibold text-primary transition-colors cursor-pointer"
+              >
+                <Bell className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Alerts</span>
+              </button>
 
-            <button
-              type="button"
-              disabled={resetMutation.isPending}
-              onClick={() => resetMutation.mutate()}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-ink hover:bg-slate-800 disabled:opacity-60 px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:cursor-not-allowed"
-            >
-              <RotateCcw
-                className={`h-4 w-4 ${
-                  resetMutation.isPending ? 'animate-spin' : ''
-                }`}
-                aria-hidden="true"
-              />
-              <span>
-                {resetMutation.isPending ? 'Resetting...' : 'Reset Demo'}
-              </span>
-            </button>
+              <button
+                type="button"
+                disabled={resetMutation.isPending}
+                onClick={() => resetMutation.mutate()}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-ink hover:bg-slate-800 disabled:opacity-60 px-2 text-xs font-semibold text-white transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <RotateCcw
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    resetMutation.isPending ? 'animate-spin' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{resetMutation.isPending ? 'Reset...' : 'Reset'}</span>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Doctor filter bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2 border-t border-slate-100">
+        <div className="flex flex-col gap-2.5 pt-2 border-t border-slate-100">
           <div
             role="tablist"
             aria-label="Filter queue by doctor"
-            className="flex items-center gap-2 overflow-x-auto pb-1 flex-1 min-w-0"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-1 min-w-0"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedDoctorFilter === 'ALL'}
               onClick={() => setSelectedDoctorFilter('ALL')}
-              className={`min-h-[44px] shrink-0 rounded-xl px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[44px] shrink-0 snap-start rounded-xl px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
                 selectedDoctorFilter === 'ALL'
                   ? 'bg-primary text-white'
                   : 'bg-surface text-muted hover:text-ink border border-slate-200/80'
@@ -281,7 +281,7 @@ export function StaffDashboardPage() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedDoctorFilter(doc.id)}
-                  className={`min-h-[44px] shrink-0 rounded-xl px-3.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] shrink-0 snap-start rounded-xl px-3.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-primary text-white'
                       : 'bg-surface text-muted hover:text-ink border border-slate-200/80'
@@ -298,7 +298,7 @@ export function StaffDashboardPage() {
               aria-label="Quick select doctor filter"
               value={selectedDoctorFilter}
               onChange={(event) => setSelectedDoctorFilter(event.target.value)}
-              className="min-h-[44px] rounded-xl bg-surface px-3 text-xs font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer shrink-0"
+              className="w-full min-h-[44px] rounded-xl bg-surface px-3 text-base font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
             >
               <option value="ALL">All Doctors ({doctors.length})</option>
               {doctors.map((doc) => (
@@ -434,7 +434,7 @@ export function StaffDashboardPage() {
                   key={appointment.id}
                   className="rounded-3xl bg-white p-4 sm:p-5 shadow-card border border-slate-100/80 space-y-3.5"
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                  <div className="flex flex-col gap-3">
                     <div className="flex items-start gap-3 min-w-0">
                       <span className="h-11 w-11 rounded-2xl bg-soft-blue text-primary font-bold text-sm flex items-center justify-center shrink-0">
                         #{idx + 1}

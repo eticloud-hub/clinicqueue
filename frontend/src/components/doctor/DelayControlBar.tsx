@@ -88,28 +88,30 @@ export function DelayControlBar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
-          disabled={delayMutation.isPending}
-          onClick={() => triggerDelay(10)}
-          className="min-h-[44px] min-w-[44px] rounded-xl bg-soft-blue hover:bg-indigo-100 px-4 text-xs font-bold text-primary transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          +10 min
-        </button>
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            disabled={delayMutation.isPending}
+            onClick={() => triggerDelay(10)}
+            className="min-h-[44px] w-full rounded-xl bg-soft-blue hover:bg-indigo-100 px-4 text-xs font-bold text-primary transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            +10 min
+          </button>
 
-        <button
-          type="button"
-          disabled={delayMutation.isPending}
-          onClick={() => triggerDelay(20)}
-          className="min-h-[44px] min-w-[44px] rounded-xl bg-soft-blue hover:bg-indigo-100 px-4 text-xs font-bold text-primary transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          +20 min
-        </button>
+          <button
+            type="button"
+            disabled={delayMutation.isPending}
+            onClick={() => triggerDelay(20)}
+            className="min-h-[44px] w-full rounded-xl bg-soft-blue hover:bg-indigo-100 px-4 text-xs font-bold text-primary transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            +20 min
+          </button>
+        </div>
 
         <form
           onSubmit={handleCustomSubmit}
-          className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 min-w-0"
+          className="flex items-center gap-2 min-w-0"
         >
           <label className="sr-only" htmlFor={`delay-minutes-${doctorId}`}>
             Custom delay minutes (1 to 120)
@@ -123,7 +125,7 @@ export function DelayControlBar({
             disabled={delayMutation.isPending}
             value={customMinutes}
             onChange={(event) => setCustomMinutes(event.target.value)}
-            className="w-24 min-h-[44px] rounded-xl bg-surface px-3 text-sm font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50"
+            className="flex-1 min-w-0 min-h-[44px] rounded-xl bg-surface px-3 text-base font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50"
           />
 
           <button

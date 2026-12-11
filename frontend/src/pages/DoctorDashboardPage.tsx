@@ -118,7 +118,7 @@ export function DoctorDashboardPage() {
   return (
     <div className="space-y-5">
       {/* Doctor workspace header */}
-      <header className="rounded-3xl bg-white p-5 shadow-card border border-slate-100/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <header className="rounded-3xl bg-white p-4 shadow-card border border-slate-100/80 flex flex-col gap-3.5">
         <div className="flex items-start gap-3.5 min-w-0">
           <span className="h-12 w-12 rounded-2xl bg-soft-blue text-primary flex items-center justify-center shrink-0">
             <Stethoscope className="h-6 w-6" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function DoctorDashboardPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-col gap-2.5">
           <div className="flex flex-col gap-1">
             <label
               htmlFor="doctor-date-selector"
@@ -175,7 +175,7 @@ export function DoctorDashboardPage() {
               id="doctor-date-selector"
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="min-h-[44px] rounded-xl bg-surface px-3 text-sm font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl bg-surface px-3 text-base font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
             >
               {CLINIC_DATES.map((dateStr) => {
                 const { dayName, dayNumber } = formatShortDate(dateStr);
@@ -189,7 +189,7 @@ export function DoctorDashboardPage() {
           </div>
 
           {role === 'STAFF' && doctors.length > 0 && (
-            <div className="flex flex-col gap-1 sm:min-w-[220px]">
+            <div className="flex flex-col gap-1">
               <label
                 htmlFor="staff-doctor-selector"
                 className="text-[11px] font-semibold uppercase tracking-wide text-muted"
@@ -200,7 +200,7 @@ export function DoctorDashboardPage() {
                 id="staff-doctor-selector"
                 value={activeDoctorId}
                 onChange={(event) => setStaffSelectedDoctorId(event.target.value)}
-                className="min-h-[44px] rounded-xl bg-surface px-3 text-sm font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
+                className="w-full min-h-[44px] rounded-xl bg-surface px-3 text-base font-semibold text-ink border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
               >
                 {doctors.map((doc) => (
                   <option key={doc.id} value={doc.id}>
@@ -298,7 +298,7 @@ export function DoctorDashboardPage() {
                   className="rounded-3xl bg-white p-4 sm:p-5 shadow-card border border-slate-100/80 space-y-4"
                 >
                   {/* Card header: position, patient name, status pill, times, and action button */}
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                  <div className="flex flex-col gap-3">
                     <div className="flex items-start gap-3 min-w-0">
                       <span className="h-11 w-11 rounded-2xl bg-soft-blue text-primary font-bold text-sm flex items-center justify-center shrink-0">
                         #{index + 1}
@@ -352,7 +352,7 @@ export function DoctorDashboardPage() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <div className="flex flex-col gap-2">
                       {canStart && (
                         <button
                           type="button"
@@ -363,7 +363,7 @@ export function DoctorDashboardPage() {
                               status: 'IN_PROGRESS',
                             })
                           }
-                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary hover:bg-primary-hover px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary hover:bg-primary-hover px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <Play className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
@@ -382,7 +382,7 @@ export function DoctorDashboardPage() {
                               status: 'COMPLETED',
                             })
                           }
-                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           <span>
